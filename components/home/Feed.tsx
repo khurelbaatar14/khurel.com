@@ -2,13 +2,14 @@
 
 import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
-import { ArrowUpRight, Play, X } from "lucide-react";
-import { kinds, type MediaItem } from "@/lib/media-kinds";
+import { Play, X } from "lucide-react";
+import { kinds, type Kind, type MediaItem } from "@/lib/media-kinds";
 
 const formatDate = (d: string) => d.replaceAll("-", ".");
 
-/** YouTube items play in a dialog, the rest open their page. */
+/** Filterable cards. YouTube items play in a dialog, the rest open their page. */
 export default function Feed({ items }: { items: MediaItem[] }) {
+  const [kind, setKind] = useState<Kind | "all">("all");
   const [playing, setPlaying] = useState<MediaItem | null>(null);
   const dialog = useRef<HTMLDialogElement>(null);
 
@@ -16,15 +17,40 @@ export default function Feed({ items }: { items: MediaItem[] }) {
     if (playing) dialog.current?.showModal();
   }, [playing]);
 
+  const shown = items.filter((i) => kind === "all" || i.kind === kind);
+  const filters: [Kind | "all", string][] = [
+    ["all", "All"],
+    ...(Object.entries(kinds) as [Kind, string][]).filter(([k]) => items.some((i) => i.kind === k)),
+  ];
+
   return (
     <>
-      <ul className="grid gap-x-10 gap-y-5 sm:grid-cols-2">
-        {items.map((item) => (
-          <li key={item.url}>
-            <Row item={item} onPlay={() => setPlaying(item)} />
-          </li>
+      <div className="flex flex-wrap gap-2 border-b border-[#dcdcd9] px-5 py-3.5 md:px-8">
+        {filters.map(([k, label]) => (
+          <button
+            key={k}
+            type="button"
+            aria-pressed={kind === k}
+            onClick={() => setKind(k)}
+            className={`h-9 cursor-pointer rounded-full border px-4 text-sm ${
+              kind === k ? "border-neutral-900 bg-neutral-900 text-white" : "border-[#dcdcd9] bg-white hover:border-neutral-900"
+            }`}
+          >
+            {label}
+          </button>
         ))}
-      </ul>
+      </div>
+
+      {/* Each card draws its right and bottom rule; the overhang is clipped so none doubles the frame. */}
+      <div className="overflow-hidden">
+        <ul className="-mb-px -mr-px grid grid-cols-2 md:grid-cols-4 lg:grid-cols-5">
+          {shown.map((item) => (
+            <li key={item.url} className="border-b border-r border-[#dcdcd9]">
+              <Card item={item} onPlay={() => setPlaying(item)} />
+            </li>
+          ))}
+        </ul>
+      </div>
 
       <dialog
         ref={dialog}
@@ -59,35 +85,37 @@ export default function Feed({ items }: { items: MediaItem[] }) {
   );
 }
 
-function Row({ item, onPlay }: { item: MediaItem; onPlay: () => void }) {
-  const Icon = item.youtubeId ? Play : ArrowUpRight;
+function Card({ item, onPlay }: { item: MediaItem; onPlay: () => void }) {
   const body = (
     <>
-      <span className="relative block aspect-video w-24 shrink-0 overflow-hidden bg-neutral-200">
+      <span className="relative block aspect-video w-full overflow-hidden bg-neutral-200">
         {item.image && (
           <Image
             src={item.image}
             alt=""
             fill
             unoptimized={item.image.startsWith("http")}
-            sizes="96px"
+            sizes="(min-width: 1024px) 220px, 45vw"
             className="object-cover object-[50%_25%]"
           />
         )}
+        {item.youtubeId && (
+          <span className="absolute right-2 top-2 grid size-7 place-items-center rounded-full bg-white">
+            <Play className="size-3 fill-current" aria-hidden="true" />
+          </span>
+        )}
       </span>
-      <span className="min-w-0 flex-1">
-        <span className="label block text-neutral-500">
-          {kinds[item.kind]} / {item.source}
-          {item.date && <span> / {formatDate(item.date)}</span>}
-        </span>
-        <span className="mt-1 block text-[15px] font-medium leading-snug underline-offset-4 group-hover:underline">
-          {item.title}
-        </span>
+      <span className="label mt-4 block text-neutral-500">{kinds[item.kind]}</span>
+      <span className="mb-4 mt-1.5 block font-semibold leading-[1.25] tracking-[-0.025em] underline-offset-4 group-hover:underline">
+        {item.title}
       </span>
-      <Icon className="size-4 shrink-0 text-neutral-500 group-hover:text-black" aria-hidden="true" />
+      <span className="mt-auto block text-[13px] leading-snug text-neutral-500">
+        {item.source}
+        {item.date && <span className="block">{formatDate(item.date)}</span>}
+      </span>
     </>
   );
-  const cls = "group flex w-full items-center gap-4 text-left";
+  const cls = "group flex h-full w-full flex-col px-5 py-5 text-left lg:px-8 lg:py-6";
 
   if (item.youtubeId)
     return (

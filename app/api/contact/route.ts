@@ -12,9 +12,10 @@ export async function POST(req: NextRequest) {
   try {
     // Created per request so `next build` doesn't need RESEND_API_KEY.
     const resend = new Resend(process.env.RESEND_API_KEY);
-    await resend.emails.send({
-      from: "khurel.com <onboarding@resend.dev>",
+    const { error } = await resend.emails.send({
+      from: "khurel.com <contact@khurel.com>",
       to: "khurel@oneplace.hr",
+      replyTo: String(email ?? ""),
       subject: `${about}: message from ${String(name ?? "")}`,
       html: `
         <p><strong>About:</strong> ${about}</p>
@@ -24,6 +25,9 @@ export async function POST(req: NextRequest) {
         <p>${escapeHtml(message).replace(/\n/g, "<br/>")}</p>
       `,
     });
+
+    // Resend returns a refusal here instead of throwing.
+    if (error) throw error;
 
     return NextResponse.json({ ok: true });
   } catch (err) {

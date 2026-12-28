@@ -13,8 +13,8 @@ const links = [
 export default function SiteHeader() {
   return (
     <header className="sticky top-0 z-40 border-b border-[#dcdcd9] bg-[#f4f4f2]">
-      <div className="mx-auto flex h-14 max-w-[920px] items-center justify-between px-5 md:px-7">
-        <Link href="/" className="flex items-center gap-2 text-[15px] font-semibold tracking-tight">
+      <div className="mx-auto flex h-14 max-w-[1312px] items-center justify-between px-5 md:px-8">
+        <Link href="/" className="flex items-center gap-2 text-[15px] font-semibold uppercase tracking-[-0.02em]">
           Khurelbaatar Bat-Orshikh
         </Link>
         <nav className="hidden items-center gap-7 text-sm text-neutral-600 lg:flex">
