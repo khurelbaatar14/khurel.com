@@ -18,7 +18,7 @@ export default function LoginForm({ next }: { next: string }) {
       {state.step === "email" ? (
         <>
           <label className="block space-y-2">
-            <span className="text-sm font-medium">Имэйл хаяг</span>
+            <span className="text-sm font-medium">Email address</span>
             <Input
               name="email"
               type="email"
@@ -31,18 +31,18 @@ export default function LoginForm({ next }: { next: string }) {
             />
           </label>
           <Button type="submit" name="intent" value="send" size="lg" className="w-full h-11" disabled={pending}>
-            {pending ? "Илгээж байна…" : "Код авах"}
+            {pending ? "Sending…" : "Get code"}
           </Button>
         </>
       ) : (
         <>
           <input type="hidden" name="email" value={state.email} />
           <p className="text-sm text-muted-foreground">
-            <span className="font-medium text-foreground">{state.email}</span> хаяг руу нэвтрэх код илгээлээ.
-            Ирэхгүй бол Spam хавтсаа шалгаарай.
+            We sent a sign-in code to <span className="font-medium text-foreground">{state.email}</span>.
+            If it doesn&apos;t arrive, check your spam folder.
           </p>
           <label className="block space-y-2">
-            <span className="text-sm font-medium">Код</span>
+            <span className="text-sm font-medium">Code</span>
             <Input
               name="code"
               required
@@ -56,14 +56,14 @@ export default function LoginForm({ next }: { next: string }) {
           </label>
           {/* First submit button, so Enter verifies. */}
           <Button type="submit" name="intent" value="verify" size="lg" className="w-full h-11" disabled={pending}>
-            {pending ? "Шалгаж байна…" : "Нэвтрэх"}
+            {pending ? "Checking…" : "Sign in"}
           </Button>
           <div className="flex justify-between text-sm">
             <button type="submit" name="intent" value="restart" formNoValidate disabled={pending} className={link}>
-              Өөр имэйл ашиглах
+              Use another email
             </button>
             <button type="submit" name="intent" value="send" formNoValidate disabled={pending} className={link}>
-              Код дахин авах
+              Resend code
             </button>
           </div>
         </>

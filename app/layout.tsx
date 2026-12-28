@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Inter } from "next/font/google";
+import { Inter, JetBrains_Mono } from "next/font/google";
 import { GoogleAnalytics } from "@next/third-parties/google";
 import "./globals.css";
 
@@ -7,15 +7,21 @@ const inter = Inter({
   // cyrillic-ext carries the Mongolian Ө and Ү.
   subsets: ["latin", "cyrillic", "cyrillic-ext"],
   variable: "--font-inter",
+  style: ["normal", "italic"],
+});
+
+const label = JetBrains_Mono({
+  subsets: ["latin", "cyrillic", "cyrillic-ext"],
+  variable: "--font-label",
 });
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://khurel.com"),
-  title: "Хүрэлбаатар",
-  description: "Инженер. Бизнес эрхлэгч. — Хүрэлбаатарын хувийн вэбсайт.",
+  title: "Khurelbaatar Bat-Orshikh",
+  description: "Building tech companies. Contributing to create a healthy startup ecosystem in Mongolia. Raising a child while learning how to.",
   openGraph: {
-    siteName: "Хүрэлбаатар",
-    locale: "mn_MN",
+    siteName: "Khurelbaatar Bat-Orshikh",
+    locale: "en_US",
     images: [{ url: "/photos/avatar.png" }],
   },
   twitter: { card: "summary_large_image" },
@@ -27,7 +33,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="mn" className={`${inter.variable} h-full antialiased`}>
+    <html lang="en" className={`${inter.variable} ${label.variable} h-full antialiased`}>
       <body className="min-h-full flex flex-col font-[family-name:var(--font-inter)]">
         {children}
       </body>

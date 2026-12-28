@@ -19,7 +19,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const found = await getLesson(course, lesson);
   if (!found) return {};
   return {
-    title: `${found.lesson.title} — ${found.course.title} | Хүрэлбаатар`,
+    title: `${found.lesson.title} — ${found.course.title} | Khurelbaatar`,
     description: found.course.description,
     robots: found.course.unlisted ? { index: false } : undefined,
   };
@@ -67,16 +67,16 @@ export default async function LessonPage({ params }: Props) {
         <div className="grid gap-10 lg:grid-cols-[1fr_340px] items-start">
           <div className="min-w-0 space-y-8">
             {!allowed ? (
-              <Screen icon={Lock} title="Энэ хичээл түгжээтэй">
+              <Screen icon={Lock} title="This lesson is locked">
                 <p className="text-sm text-white/60">
                   {user
-                    ? "Сургалтыг худалдаж авснаар бүх хичээлийг үзэх боломжтой."
-                    : "Худалдаж авсан бол нэвтэрч үзнэ үү."}
+                    ? "Buy the course to watch every lesson."
+                    : "If you have bought it, sign in to watch."}
                 </p>
                 <div className="flex flex-wrap justify-center gap-2 mt-2">
                   {!user && (
                     <Link href={loginHref(here)} className={buttonVariants({ variant: "secondary" })}>
-                      Нэвтрэх
+                      Sign in
                     </Link>
                   )}
                   <Link
@@ -86,7 +86,7 @@ export default async function LessonPage({ params }: Props) {
                       !user && "bg-transparent text-white border-white/30 hover:bg-white/10 hover:text-white",
                     )}
                   >
-                    Сургалтын тухай
+                    About the course
                   </Link>
                 </div>
               </Screen>
@@ -99,12 +99,12 @@ export default async function LessonPage({ params }: Props) {
                 className="w-full aspect-video rounded-xl bg-black border-0"
               />
             ) : (
-              <Screen icon={Clapperboard} title="Видео удахгүй нэмэгдэнэ" />
+              <Screen icon={Clapperboard} title="Video coming soon" />
             )}
 
             <header className="space-y-2">
               <p className="text-xs font-semibold tracking-widest uppercase text-orange-500">
-                Хичээл {lesson.number} · {lesson.duration}
+                Lesson {lesson.number} · {lesson.duration}
               </p>
               <h1 className="text-2xl md:text-3xl font-bold leading-tight tracking-tight">{lesson.title}</h1>
             </header>
@@ -120,7 +120,7 @@ export default async function LessonPage({ params }: Props) {
                 <Link href={lessonHref(prev.slug)} className="group flex flex-col gap-1 min-w-0">
                   <span className="inline-flex items-center gap-1 text-muted-foreground">
                     <ArrowLeft className="w-4 h-4" />
-                    Өмнөх
+                    Previous
                   </span>
                   <span className="font-medium group-hover:text-primary truncate">{prev.title}</span>
                 </Link>
@@ -130,7 +130,7 @@ export default async function LessonPage({ params }: Props) {
               {next && (
                 <Link href={lessonHref(next.slug)} className="group flex flex-col items-end gap-1 min-w-0 text-right">
                   <span className="inline-flex items-center gap-1 text-muted-foreground">
-                    Дараах
+                    Next
                     <ArrowRight className="w-4 h-4" />
                   </span>
                   <span className="font-medium group-hover:text-primary truncate">{next.title}</span>
@@ -141,7 +141,7 @@ export default async function LessonPage({ params }: Props) {
 
           <aside className="lg:sticky lg:top-8 space-y-4">
             <h2 className="text-sm font-semibold tracking-widest uppercase text-muted-foreground">
-              Хичээлийн хөтөлбөр
+              Curriculum
             </h2>
             <LessonList course={course} current={lesson.slug} />
           </aside>

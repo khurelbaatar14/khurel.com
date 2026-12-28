@@ -14,8 +14,8 @@ export default async function Courses() {
     <section id="courses" className="py-24 bg-muted/30">
       <div className="max-w-4xl mx-auto flex flex-col items-center gap-10 px-6">
         <div className="text-center space-y-2">
-          <h2 className="text-3xl md:text-4xl font-bold tracking-tight">Сургалт</h2>
-          <p className="text-muted-foreground text-lg">Өөрийн туршлагаасаа хуваалцдаг зүйлс</p>
+          <h2 className="text-3xl md:text-4xl font-bold tracking-tight">Courses</h2>
+          <p className="text-muted-foreground text-lg">Lessons from my own experience</p>
         </div>
 
         <div className="w-full grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
@@ -29,7 +29,7 @@ export default async function Courses() {
             href="/courses"
             className="inline-flex items-center gap-2 text-sm font-medium text-muted-foreground hover:text-foreground transition-colors"
           >
-            Бүх сургалт
+            All courses
             <ArrowRight className="w-4 h-4" />
           </Link>
         )}

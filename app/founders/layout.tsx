@@ -7,5 +7,5 @@ const font = Inter_Tight({
 });
 
 export default function FoundersLayout({ children }: { children: React.ReactNode }) {
-  return <main className={font.variable}>{children}</main>;
+  return <main lang="mn" className={font.variable}>{children}</main>;
 }

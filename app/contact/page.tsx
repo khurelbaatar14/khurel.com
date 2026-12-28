@@ -4,13 +4,13 @@ import Connect from "@/components/Connect";
 import { Mail, ArrowLeft } from "lucide-react";
 
 export const metadata: Metadata = {
-  title: "Холбоо барих — Хүрэлбаатар",
+  title: "Contact — Khurelbaatar",
   description:
-    "Хүрэлбаатартай холбогдох. Бүтээгдэхүүний санаа, танилцуулга, хамтын ажиллагаа, эсвэл зүгээр л мэндчилгээ.",
+    "Reach out to Khurelbaatar. Product ideas, intros, partnerships, or just to say hello.",
   openGraph: {
-    title: "Холбоо барих — Хүрэлбаатар",
+    title: "Contact — Khurelbaatar",
     description:
-      "Хүрэлбаатартай холбогдох. Бүтээгдэхүүний санаа, танилцуулга, хамтын ажиллагаа, эсвэл зүгээр л мэндчилгээ.",
+      "Reach out to Khurelbaatar. Product ideas, intros, partnerships, or just to say hello.",
     images: [{ url: "/photos/avatar.png" }],
   },
   twitter: { card: "summary_large_image" },
@@ -30,7 +30,7 @@ const InstagramIcon = () => (
 
 const channels = [
   {
-    label: "Имэйл",
+    label: "Email",
     handle: "khurel@oneplace.hr",
     href: "mailto:khurel@oneplace.hr",
     icon: <Mail className="w-4 h-4" aria-hidden="true" />,
@@ -52,20 +52,26 @@ const channels = [
 export default function ContactPage() {
   return (
     <main className="flex-1 flex flex-col">
-      <div className="w-full max-w-3xl mx-auto px-6 pt-10 pb-24 flex flex-col gap-16">
+      <div className="w-full max-w-3xl mx-auto px-6 pt-10 pb-16 flex flex-col gap-10">
         <Link
           href="/"
           className="inline-flex items-center gap-2 text-sm text-muted-foreground hover:text-foreground transition-colors self-start"
         >
           <ArrowLeft className="w-4 h-4" />
-          Нүүр хуудас руу буцах
+          Back to home
         </Link>
 
-        <Connect />
+        <div className="flex flex-col gap-6">
+          <div>
+            <h1 className="text-3xl font-semibold tracking-tight">Contact</h1>
+            <p className="mt-2 text-muted-foreground">I read every message personally.</p>
+          </div>
+          <Connect />
+        </div>
 
         <div className="w-full flex flex-col gap-5">
           <p className="text-sm font-medium tracking-wide uppercase text-muted-foreground text-center">
-            Эсвэл эндээс олоорой
+            Or find me here
           </p>
           <ul className="grid grid-cols-1 sm:grid-cols-3 gap-3">
             {channels.map(({ label, handle, href, icon }) => (

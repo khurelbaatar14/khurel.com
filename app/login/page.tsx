@@ -6,7 +6,7 @@ import LoginForm from "@/components/LoginForm";
 import { getUser, safeNext } from "@/lib/auth";
 
 export const metadata: Metadata = {
-  title: "Нэвтрэх | Хүрэлбаатар",
+  title: "Sign in | Khurelbaatar",
   robots: { index: false },
 };
 
@@ -24,12 +24,12 @@ export default async function LoginPage({ searchParams }: Props) {
           className="inline-flex items-center gap-2 text-sm text-muted-foreground hover:text-foreground transition-colors mb-12"
         >
           <ArrowLeft className="w-4 h-4" />
-          Буцах
+          Back
         </Link>
 
         <div className="mb-8 space-y-2">
-          <h1 className="text-3xl font-bold tracking-tight">Нэвтрэх</h1>
-          <p className="text-muted-foreground">Имэйл хаягаа оруулаад, ирсэн кодоор нэвтэрнэ. Нууц үг хэрэггүй.</p>
+          <h1 className="text-3xl font-bold tracking-tight">Sign in</h1>
+          <p className="text-muted-foreground">Enter your email and sign in with the code we send. No password needed.</p>
         </div>
 
         <LoginForm next={next} />

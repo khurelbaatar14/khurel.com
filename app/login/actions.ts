@@ -16,30 +16,30 @@ export async function login(_: LoginState, form: FormData): Promise<LoginState> 
 
   if (intent === "restart") return { step: "email", email };
 
-  if (!isConfigured) return { step: "email", email, error: "Нэвтрэх систем одоогоор ажиллахгүй байна." };
+  if (!isConfigured) return { step: "email", email, error: "Sign-in is unavailable right now." };
   const supabase = await createClient();
 
   if (intent === "verify") {
     const token = String(form.get("code") ?? "").replace(/\D/g, "");
     const { error } = await supabase.auth.verifyOtp({ email, token, type: "email" });
-    if (error) return { step: "code", email, error: "Код буруу эсвэл хугацаа нь дууссан байна." };
+    if (error) return { step: "code", email, error: "The code is wrong or has expired." };
     redirect(safeNext(form.get("next")));
   }
 
   if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
-    return { step: "email", email, error: "Имэйл хаягаа зөв оруулна уу." };
+    return { step: "email", email, error: "Please enter a valid email address." };
   }
   const { error } = await supabase.auth.signInWithOtp({ email });
   if (error) {
     console.error("[login] send code:", error.status, error.message);
     return {
-      // "Код дахин авах" is pressed on the code step, which has a code field; stay there.
+      // "Resend code" is pressed on the code step, which has a code field; stay there.
       step: form.has("code") ? "code" : "email",
       email,
       error:
         error.status === 429
-          ? "Хэт олон оролдлого. Түр хүлээгээд дахин оролдоно уу."
-          : "Код илгээж чадсангүй. Дахин оролдоно уу.",
+          ? "Too many attempts. Please wait a moment and try again."
+          : "Couldn't send the code. Please try again.",
     };
   }
   return { step: "code", email };

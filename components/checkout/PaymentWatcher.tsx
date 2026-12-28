@@ -42,7 +42,7 @@ export default function PaymentWatcher({ orderId, expiresAt }: { orderId: string
 
   return (
     <div className="space-y-2 text-center">
-      <p className="text-sm text-muted-foreground animate-pulse">Төлбөр хүлээж байна…</p>
+      <p className="text-sm text-muted-foreground animate-pulse">Waiting for payment…</p>
       <Button
         variant="outline"
         size="lg"
@@ -54,10 +54,10 @@ export default function PaymentWatcher({ orderId, expiresAt }: { orderId: string
           })
         }
       >
-        {checking ? "Шалгаж байна…" : "Төлбөрөө шалгах"}
+        {checking ? "Checking…" : "Check payment"}
       </Button>
       {notYet && !checking && (
-        <p className="text-xs text-muted-foreground">Төлбөр хараахан ороогүй байна. Хэдэн секундын дараа дахин шалгаарай.</p>
+        <p className="text-xs text-muted-foreground">The payment hasn&apos;t arrived yet. Check again in a few seconds.</p>
       )}
     </div>
   );

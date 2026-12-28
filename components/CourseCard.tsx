@@ -24,7 +24,7 @@ export default function CourseCard({ course }: { course: Course }) {
           </div>
         )}
         {course.draft && (
-          <Badge className="absolute top-3 left-3 bg-black/70 text-white border-0">Ноорог</Badge>
+          <Badge className="absolute top-3 left-3 bg-black/70 text-white border-0">Draft</Badge>
         )}
       </div>
 
@@ -38,7 +38,7 @@ export default function CourseCard({ course }: { course: Course }) {
         </p>
         <div className="flex items-center justify-between pt-2 text-sm">
           <span className="text-muted-foreground">
-            {course.lessons.length} хичээл · {totalDuration(course.lessons)}
+            {course.lessons.length} lessons · {totalDuration(course.lessons)}
           </span>
           <span className="font-semibold">{formatPrice(course.price)}</span>
         </div>

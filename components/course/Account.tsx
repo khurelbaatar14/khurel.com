@@ -3,7 +3,7 @@ import { logout } from "@/app/login/actions";
 import { getUser, loginHref } from "@/lib/auth";
 import { isConfigured } from "@/lib/supabase/server";
 
-/** "Нэвтрэх" link, or the signed-in email with "Гарах". `here` is where to come back to. */
+/** "Sign in" link, or the signed-in email with "Sign out". `here` is where to come back to. */
 export default async function Account({ here }: { here: string }) {
   if (!isConfigured) return null;
   const user = await getUser();
@@ -11,7 +11,7 @@ export default async function Account({ here }: { here: string }) {
   if (!user) {
     return (
       <Link href={loginHref(here)} className="text-sm font-medium hover:text-primary transition-colors">
-        Нэвтрэх
+        Sign in
       </Link>
     );
   }
@@ -21,7 +21,7 @@ export default async function Account({ here }: { here: string }) {
       <input type="hidden" name="next" value={here} />
       <span className="text-muted-foreground truncate">{user.email}</span>
       <button type="submit" className="font-medium hover:text-primary transition-colors shrink-0">
-        Гарах
+        Sign out
       </button>
     </form>
   );

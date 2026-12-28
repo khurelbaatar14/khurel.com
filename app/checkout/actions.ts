@@ -9,7 +9,7 @@ import { isOrderId, openOrder, settleOrder } from "@/lib/orders";
 import { isQPayConfigured } from "@/lib/qpay";
 import { createClient } from "@/lib/supabase/server";
 
-/** "Худалдаж авах": signs the visitor in if needed, then opens a QPay invoice for the course. */
+/** "Buy": signs the visitor in if needed, then opens a QPay invoice for the course. */
 export async function buy(_: { error?: string }, form: FormData): Promise<{ error?: string }> {
   const course = await getCourse(String(form.get("course")));
   if (!course) redirect("/courses");
@@ -28,7 +28,7 @@ export async function buy(_: { error?: string }, form: FormData): Promise<{ erro
     orderId = await openOrder(user.id, course, origin);
   } catch (err) {
     console.error("[checkout] open order:", err);
-    return { error: "Нэхэмжлэл үүсгэж чадсангүй. Дахин оролдоно уу." };
+    return { error: "Couldn't create the invoice. Please try again." };
   }
   redirect(`/checkout/${orderId}`);
 }

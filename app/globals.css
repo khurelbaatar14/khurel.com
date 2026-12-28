@@ -129,3 +129,12 @@
     @apply font-sans;
   }
 }
+
+/* Small mono caption used on the home and media pages. */
+@utility label {
+  font-family: var(--font-label), ui-monospace, monospace;
+  font-size: 12px;
+  line-height: 1.4;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+}

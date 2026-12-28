@@ -91,16 +91,16 @@ export async function getLesson(courseSlug: string, lessonSlug: string) {
 
 const seconds = (duration: string) => duration.split(":").reduce((s, n) => s * 60 + Number(n), 0);
 
-/** Total running time: "1 цаг 25 мин", "45 мин". */
+/** Total running time: "1 hr 25 min", "45 min". */
 export function totalDuration(lessons: Lesson[]) {
   const minutes = Math.round(lessons.reduce((s, l) => s + seconds(l.duration), 0) / 60);
   const h = Math.floor(minutes / 60);
   const m = minutes % 60;
-  if (!h) return `${m} мин`;
-  return m ? `${h} цаг ${m} мин` : `${h} цаг`;
+  if (!h) return `${m} min`;
+  return m ? `${h} hr ${m} min` : `${h} hr`;
 }
 
-/** 149000 → "149,000₮", 0 → "Үнэгүй". */
+/** 149000 → "149,000₮", 0 → "Free". */
 export function formatPrice(mnt: number) {
-  return mnt ? `${mnt.toLocaleString("en-US")}₮` : "Үнэгүй";
+  return mnt ? `${mnt.toLocaleString("en-US")}₮` : "Free";
 }

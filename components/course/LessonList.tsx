@@ -31,7 +31,7 @@ export default async function LessonList({ course, current }: { course: Course; 
                 <span className={cn(active && "font-semibold")}>{lesson.title}</span>
               </span>
               {lesson.free && course.price > 0 && (
-                <span className="text-xs font-medium text-orange-600 shrink-0">Үнэгүй</span>
+                <span className="text-xs font-medium text-orange-600 shrink-0">Free</span>
               )}
               <span className="text-xs text-muted-foreground tabular-nums shrink-0">{lesson.duration}</span>
             </Link>

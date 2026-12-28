@@ -25,7 +25,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const course = await getCourse((await params).course);
   if (!course) return {};
   return {
-    title: `${course.title} | Хүрэлбаатар`,
+    title: `${course.title} | Khurelbaatar`,
     description: course.description,
     openGraph: course.cover ? { images: [{ url: course.cover }] } : undefined,
     twitter: { card: "summary_large_image" },
@@ -53,19 +53,19 @@ export default async function CoursePage({ params }: Props) {
             className="inline-flex items-center gap-2 text-sm text-muted-foreground hover:text-foreground transition-colors shrink-0"
           >
             <ArrowLeft className="w-4 h-4" />
-            Бүх сургалт
+            All courses
           </Link>
           <Account here={here} />
         </div>
 
         <header className="mb-10 space-y-4 max-w-2xl">
-          <span className="text-xs font-semibold tracking-widest uppercase text-orange-500">Сургалт</span>
+          <span className="text-xs font-semibold tracking-widest uppercase text-orange-500">Course</span>
           <h1 className="text-3xl md:text-4xl font-bold leading-tight tracking-tight">{course.title}</h1>
           <p className="text-muted-foreground text-lg leading-relaxed">{course.description}</p>
           <p className="flex items-center gap-4 text-sm text-muted-foreground">
             <span className="inline-flex items-center gap-1.5">
               <PlayCircle className="w-4 h-4" />
-              {course.lessons.length} хичээл
+              {course.lessons.length} lessons
             </span>
             <span className="inline-flex items-center gap-1.5">
               <Clock className="w-4 h-4" />
@@ -80,7 +80,7 @@ export default async function CoursePage({ params }: Props) {
             {enrolled ? (
               <p className="inline-flex items-center gap-2 font-semibold text-emerald-600">
                 <CheckCircle2 className="w-5 h-5" />
-                Худалдаж авсан
+                Purchased
               </p>
             ) : (
               <p className="text-3xl font-bold">{formatPrice(course.price)}</p>
@@ -89,7 +89,7 @@ export default async function CoursePage({ params }: Props) {
             {enrolled || course.price === 0 ? (
               first && (
                 <Link href={lessonHref(first.slug)} className={cn(buttonVariants({ size: "lg" }), "w-full")}>
-                  Үзэж эхлэх
+                  Start watching
                 </Link>
               )
             ) : (
@@ -99,9 +99,9 @@ export default async function CoursePage({ params }: Props) {
                 ) : (
                   <>
                     <button disabled className={cn(buttonVariants({ size: "lg" }), "w-full")}>
-                      Худалдаж авах
+                      Buy
                     </button>
-                    <p className="text-xs text-muted-foreground text-center">Төлбөр (QPay) удахгүй нээгдэнэ.</p>
+                    <p className="text-xs text-muted-foreground text-center">Payment (QPay) opens soon.</p>
                   </>
                 )}
                 {preview && (
@@ -109,14 +109,14 @@ export default async function CoursePage({ params }: Props) {
                     href={lessonHref(preview.slug)}
                     className={cn(buttonVariants({ variant: "outline", size: "lg" }), "w-full")}
                   >
-                    Үнэгүй хичээл үзэх
+                    Watch a free lesson
                   </Link>
                 )}
                 {isConfigured && !user && (
                   <p className="text-xs text-muted-foreground text-center">
-                    Худалдаж авсан уу?{" "}
+                    Already bought it?{" "}
                     <Link href={loginHref(here)} className="font-medium text-foreground underline underline-offset-2">
-                      Нэвтрэх
+                      Sign in
                     </Link>
                   </p>
                 )}
@@ -135,7 +135,7 @@ export default async function CoursePage({ params }: Props) {
             </article>
 
             <section className="space-y-4">
-              <h2 className="text-xl font-bold tracking-tight">Хичээлийн хөтөлбөр</h2>
+              <h2 className="text-xl font-bold tracking-tight">Curriculum</h2>
               <LessonList course={course} />
             </section>
           </div>
