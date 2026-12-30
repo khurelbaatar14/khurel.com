@@ -138,3 +138,16 @@
   letter-spacing: 0.02em;
   text-transform: uppercase;
 }
+
+/* Ecosystem photos: black and white, colour on hover. Touch screens always get colour. */
+@media (hover: hover) {
+  .eco-photo {
+    filter: grayscale(1);
+    transition: filter 0.4s ease;
+  }
+  .group:hover .eco-photo,
+  .group:focus-visible .eco-photo,
+  .group:focus-within .eco-photo {
+    filter: none;
+  }
+}

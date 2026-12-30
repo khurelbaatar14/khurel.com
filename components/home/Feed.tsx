@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
-import { Play, X } from "lucide-react";
+import { ChevronDown, Play, X } from "lucide-react";
 import { kinds, type Kind, type MediaItem } from "@/lib/media-kinds";
 
 const formatDate = (d: string) => d.replaceAll("-", ".");
@@ -10,7 +10,9 @@ const formatDate = (d: string) => d.replaceAll("-", ".");
 /** Filterable cards. YouTube items play in a dialog, the rest open their page. */
 export default function Feed({ items }: { items: MediaItem[] }) {
   const [kind, setKind] = useState<Kind | "all">("all");
+  const [open, setOpen] = useState(false);
   const [playing, setPlaying] = useState<MediaItem | null>(null);
+  const filterRow = useRef<HTMLDivElement>(null);
   const dialog = useRef<HTMLDialogElement>(null);
 
   useEffect(() => {
@@ -18,6 +20,12 @@ export default function Feed({ items }: { items: MediaItem[] }) {
   }, [playing]);
 
   const shown = items.filter((i) => kind === "all" || i.kind === kind);
+  // Phones start with the key items; a filter or the button shows the rest. Larger screens always show everything.
+  const short = kind === "all" && !open;
+  const toggle = () => {
+    setOpen(!open);
+    if (open) filterRow.current?.scrollIntoView();
+  };
   const filters: [Kind | "all", string][] = [
     ["all", "All"],
     ...(Object.entries(kinds) as [Kind, string][]).filter(([k]) => items.some((i) => i.kind === k)),
@@ -25,7 +33,7 @@ export default function Feed({ items }: { items: MediaItem[] }) {
 
   return (
     <>
-      <div className="flex flex-wrap gap-2 border-b border-[#dcdcd9] px-5 py-3.5 md:px-8">
+      <div ref={filterRow} className="flex scroll-mt-14 flex-wrap gap-2 border-b border-[#dcdcd9] px-5 py-3.5 md:px-8">
         {filters.map(([k, label]) => (
           <button
             key={k}
@@ -45,12 +53,25 @@ export default function Feed({ items }: { items: MediaItem[] }) {
       <div className="overflow-hidden">
         <ul className="-mb-px -mr-px grid grid-cols-2 md:grid-cols-4 lg:grid-cols-5">
           {shown.map((item) => (
-            <li key={item.url} className="border-b border-r border-[#dcdcd9]">
+            <li key={item.url} className={`border-b border-r border-[#dcdcd9] ${short && !item.key ? "hidden md:block" : ""}`}>
               <Card item={item} onPlay={() => setPlaying(item)} />
             </li>
           ))}
         </ul>
       </div>
+      {kind === "all" && (
+        <div className="border-t border-[#dcdcd9] p-5 md:hidden">
+          <button
+            type="button"
+            aria-expanded={open}
+            onClick={toggle}
+            className="flex h-11 w-full cursor-pointer items-center justify-center gap-1.5 rounded-full border border-[#dcdcd9] bg-white text-[15px] font-medium"
+          >
+            {open ? "Show less" : `Show all ${items.length}`}
+            <ChevronDown className={`size-4 ${open ? "rotate-180" : ""}`} aria-hidden="true" />
+          </button>
+        </div>
+      )}
 
       <dialog
         ref={dialog}

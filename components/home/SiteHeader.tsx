@@ -2,7 +2,9 @@ import Link from "next/link";
 import { Menu } from "lucide-react";
 
 const links = [
-  { href: "/#work", label: "Work" },
+  { href: "/#work", label: "Companies" },
+  { href: "/#ecosystem", label: "Ecosystem" },
+  { href: "/#family", label: "Family" },
   { href: "/contact?topic=consulting", label: "Consulting" },
   { href: "/contact?topic=lessons", label: "Lessons" },
   { href: "/#media", label: "Media" },

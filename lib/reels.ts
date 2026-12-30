@@ -27,3 +27,33 @@ export const reels: Reel[] = [
   { id: "DV7SDTJj7Z7", date: "2026-03-16", title: "An AI team in 2025 and 2026" },
   { id: "DJUTOMCyQP9", date: "2025-05-06", title: "Meet the AI recruiter" },
 ];
+
+// The reels shown on the home page, most viewed first (Khurel, 2026-12-30).
+// `ig` = Instagram views from insights read 24-27 Nov 2026 (KhurelbbContentAgent/stats/media.json).
+// `fb` = the id and the public view count of the same reel on facebook.com/khurelbaatarba, read 30 Dec 2026.
+// Leave a number out when there is no real one.
+const picks: { id: string; ig?: number; fb?: { id: string; views: number } }[] = [
+  { id: "DetKTObB-vS", ig: 30619, fb: { id: "2062190304429893", views: 925000 } },
+  { id: "Df8h1F0RXS1", ig: 5003, fb: { id: "1114326831402857", views: 60000 } },
+  { id: "DfyoR0thGG1", ig: 7536, fb: { id: "1654939299607281", views: 26000 } },
+  { id: "Den9oOWPH46", ig: 8892, fb: { id: "1735645644403045", views: 5600 } },
+  { id: "De3MnxUpkM7", ig: 1791, fb: { id: "1015991888200931", views: 11000 } },
+  { id: "DeWRCiwP0Sl", ig: 7982 },
+  { id: "DfT002Xg6iw", ig: 4868, fb: { id: "2155934678327902", views: 2100 } },
+  { id: "Dfel9Z7uES3", ig: 6694 },
+  { id: "DfpEgJxPo-3", ig: 3006, fb: { id: "1514501540735961", views: 866 } },
+  { id: "DhKPznVPfZe" },
+];
+export const homeReels = picks.map(({ id, ig, fb }) => ({
+  id,
+  title: reels.find((r) => r.id === id)!.title,
+  // Opens where more people watched it.
+  href: fb && fb.views > (ig ?? 0) ? `https://www.facebook.com/reel/${fb.id}` : `https://www.instagram.com/reel/${id}/`,
+  views: [fb && `FB ${compact(fb.views)}`, ig && `IG ${compact(ig)}`].filter((v) => typeof v === "string"),
+}));
+export const fbViews = compact(picks.reduce((sum, r) => sum + (r.fb?.views ?? 0), 0));
+export const igViews = compact(picks.reduce((sum, r) => sum + (r.ig ?? 0), 0));
+
+function compact(n: number) {
+  return new Intl.NumberFormat("en", { notation: "compact", maximumSignificantDigits: 3, maximumFractionDigits: n < 10000 ? 1 : 0, roundingPriority: "lessPrecision" }).format(n);
+}

@@ -3,27 +3,27 @@ import Link from "next/link";
 import { Geist, Geist_Mono } from "next/font/google";
 import { ArrowUpRight } from "lucide-react";
 import Courses from "@/components/Courses";
+import Companies from "@/components/home/Companies";
+import Ecosystem from "@/components/home/Ecosystem";
 import Feed from "@/components/home/Feed";
+import Family from "@/components/home/Family";
 import SiteHeader from "@/components/home/SiteHeader";
 import { getFeed } from "@/lib/media";
-import { reels } from "@/lib/reels";
+import { fbViews, homeReels, igViews } from "@/lib/reels";
 
 const sans = Geist({ subsets: ["latin"] });
 const mono = Geist_Mono({ subsets: ["latin"], variable: "--font-label" });
 
-const programs = [
-  { name: "Google for Startups", note: "Silkway Accelerator" },
-  { name: "Astana Hub", note: "Kazakhstan" },
-  { name: "IT Park Uzbekistan", note: "Resident" },
-  { name: "IT Park Ventures", note: "Investor" },
-  { name: "MStars Hub", note: "Demo Day 2023" },
-];
-
-const products = [
-  { no: "02 / App", name: "diil", text: "Part-time and full-time jobs nearby.", href: "https://diil.app", image: "/home/diil-app.webp" },
-  { no: "03 / Platform", name: "benzin.mn", text: "A live map of stations that have fuel.", href: "https://benzin.mn", image: "/home/benzin-map.webp" },
-  { no: "04 / Platform", name: "oronsuuts.app", text: "Public records on new apartment buildings.", href: "https://oronsuuts.app", image: "/home/oronsuuts.webp" },
-  { no: "05 / Family", name: "Totu", text: "Family games and bedtime stories.", href: "https://totu.kids", image: "/home/totu-en.webp" },
+// Khurel's own photos and wording. Two images make one wider card. "front" keeps a card above the next one,
+// where Khurel stands on the side that would be covered.
+const milestones = [
+  { title: "Google for Startups", images: ["google"] },
+  { title: "Astana Hub", images: ["astana"], front: true },
+  { title: "Korean-Mongolian Accelerator", images: ["korea"] },
+  { title: "Best startup of Mongolia", images: ["award"] },
+  { title: "Pitching a tax reform idea to PM Zandanshatar", images: ["pm1", "pm2"] },
+  { title: "Investment from MCS Ventures", images: ["mcs"] },
+  { title: "Investment from IT Park Ventures, Uzbekistan", images: ["itpark"] },
 ];
 
 const themes = [
@@ -113,57 +113,38 @@ export default async function Home() {
         </section>
 
         <section className={`border-b bg-white ${line}`}>
-          <h2 className={`label border-b py-3.5 text-neutral-500 ${line} ${pad}`}>Programmes and partners</h2>
-          <ul className="grid grid-cols-2 gap-px bg-[#dcdcd9] md:grid-cols-5">
-            {programs.map((p) => (
-              <li key={p.name} className="flex flex-col justify-center bg-white px-5 py-5 lg:px-8 last:col-span-2 md:last:col-span-1">
-                <span className="font-semibold tracking-[-0.025em] lg:text-lg">{p.name}</span>
-                <span className="text-sm text-neutral-500">{p.note}</span>
-              </li>
-            ))}
+          <h2 className={`label border-b py-3.5 text-neutral-500 ${line} ${pad}`}>Milestones</h2>
+          <ul className={`flex overflow-x-auto pb-5 pt-6 [scrollbar-width:none] md:overflow-visible ${pad}`}>
+            {milestones.map((m) => {
+              const wide = m.images.length > 1;
+              return (
+                <li
+                  key={m.title}
+                  className={`group relative shrink-0 not-first:-ml-5 hover:z-20 md:not-first:-ml-[3.33%] ${m.front ? "z-10" : ""} ${wide ? "w-[270px] md:w-[24%]" : "w-[180px] md:w-[16%]"}`}
+                >
+                  <div className="flex overflow-hidden rounded-2xl bg-white ring-[3px] ring-white transition-transform duration-300 group-hover:-translate-y-1.5 motion-reduce:transform-none">
+                    {m.images.map((image, i) => (
+                      <div key={image} className={`relative flex-1 ${wide ? "aspect-square" : "aspect-[4/3]"}`}>
+                        <Image src={`/home/mile-${image}.webp`} alt={i ? "" : m.title} fill sizes="(min-width: 768px) 210px, 180px" className="eco-photo object-cover" />
+                      </div>
+                    ))}
+                  </div>
+                  <p className="mt-3 max-w-[11.5em] text-balance pl-1 pr-6 text-[13px] font-medium leading-snug text-neutral-800">{m.title}</p>
+                </li>
+              );
+            })}
           </ul>
         </section>
 
-        <section id="work" className={`relative scroll-mt-14 border-b ${line}`}>
-          <Mark className="-left-[5.5px] -top-[5.5px]" />
-          <div className={`grid gap-6 py-8 md:grid-cols-[1fr_400px] md:gap-12 ${pad}`}>
-            <div className="flex flex-col items-start">
-              <p className="label">01 / Company</p>
-              <h2 className={`mt-4 ${h2}`}>oneplace.hr</h2>
-              <p className="mb-6 mt-3 max-w-lg leading-relaxed text-neutral-700">
-                AI interviews, skills assessments and onboarding for employers in Mongolia and Uzbekistan.
-              </p>
-              <div className="mt-auto flex flex-wrap gap-x-6 gap-y-2">
-                <More href="/articles/how-oneplacehr-started">How it started</More>
-                <More href="https://oneplace.hr">Visit oneplace.hr</More>
-              </div>
-            </div>
-            <Image
-              src="/home/oneplace-en.webp"
-              alt="oneplace.hr home page"
-              width={1280}
-              height={800}
-              sizes="(min-width: 768px) 400px, 100vw"
-              className="aspect-[8/5] w-full max-w-sm object-cover md:max-w-none"
-            />
-          </div>
-          <ul className="grid grid-cols-2 gap-px border-t border-[#dcdcd9] bg-[#dcdcd9] lg:grid-cols-4">
-            {products.map((p) => (
-              <li key={p.name} className="bg-[#f4f4f2]">
-                <a href={p.href} {...external(p.href)} className="group flex h-full flex-col px-5 py-6 md:px-8">
-                  <span className="label">{p.no}</span>
-                  <span className="mt-3 text-xl font-semibold tracking-[-0.035em] underline-offset-4 group-hover:underline md:text-2xl">{p.name}</span>
-                  <span className="mb-5 mt-1.5 text-[15px] leading-snug text-neutral-600">{p.text}</span>
-                  <Image src={p.image} alt="" width={800} height={500} sizes="(min-width: 1024px) 264px, 45vw" className="mt-auto aspect-[8/5] w-full object-cover" />
-                </a>
-              </li>
-            ))}
-          </ul>
-        </section>
+        <Companies />
+
+        <Ecosystem />
+
+        <Family />
 
         <section className={`grid gap-px border-b bg-[#dcdcd9] md:grid-cols-2 ${line}`}>
           <article id="consulting" className={`flex scroll-mt-14 flex-col items-start bg-[#f4f4f2] py-8 ${pad}`}>
-            <p className="label">06 / Consulting</p>
+            <p className="label">04 / Consulting</p>
             <h2 className={`mt-4 ${h2}`}>AI, from the technical side</h2>
             <p className="mt-3 leading-relaxed text-neutral-700">For large companies, drawn from what we run ourselves.</p>
             <ul className="mb-6 mt-4 grid w-full gap-x-8 gap-y-1.5 text-[15px] text-neutral-600 sm:grid-cols-2">
@@ -176,7 +157,7 @@ export default async function Home() {
             </div>
           </article>
           <article id="lessons" className={`flex scroll-mt-14 flex-col items-start bg-[#f4f4f2] py-8 ${pad}`}>
-            <p className="label">07 / Education</p>
+            <p className="label">05 / Education</p>
             <h2 className={`mt-4 ${h2}`}>Startup lessons</h2>
             <p className="mt-3 leading-relaxed text-neutral-700">
               Online lessons and tasks for young founders. In Mongolian, videos coming.
@@ -204,14 +185,22 @@ export default async function Home() {
 
         <section id="reels" className={`scroll-mt-14 border-b ${line}`}>
           <div className={`flex items-center justify-between gap-4 border-b py-5 ${line} ${pad}`}>
-            <h2 className={h2}>Reels</h2>
-            <More href="https://www.instagram.com/khurelbb">@khurelbb</More>
+            <div>
+              <h2 className={h2}>Lower taxes. Smaller government. Less interference.</h2>
+              <p className="mt-1.5 text-[15px] text-neutral-600">
+                A more liberal view of Mongolia, in short videos. {fbViews} views on Facebook, {igViews} on Instagram.
+              </p>
+            </div>
+            <div className="flex shrink-0 flex-col items-end gap-1 sm:flex-row sm:gap-5">
+              <More href="https://www.facebook.com/khurelbaatarba">Facebook</More>
+              <More href="https://www.instagram.com/khurelbb">Instagram</More>
+            </div>
           </div>
-          <ul className={`grid grid-cols-4 gap-3 py-6 sm:grid-cols-6 sm:gap-y-5 lg:grid-cols-11 ${pad}`}>
-            {reels.map((r) => (
+          <ul className={`grid grid-cols-4 gap-3 py-6 sm:grid-cols-5 sm:gap-y-5 lg:grid-cols-10 ${pad}`}>
+            {homeReels.map((r) => (
               <li key={r.id}>
                 <a
-                  href={`https://www.instagram.com/reel/${r.id}/`}
+                  href={r.href}
                   target="_blank"
                   rel="noopener noreferrer"
                   aria-label={r.title}
@@ -219,6 +208,11 @@ export default async function Home() {
                 >
                   <Image src={`/media/reel-${r.id}.webp`} alt="" width={360} height={640} sizes="110px" className="aspect-[9/16] w-full object-cover" />
                   <span className="mt-1.5 hidden text-xs leading-snug text-neutral-600 group-hover:text-black sm:block">{r.title}</span>
+                  <span className="mt-1 flex flex-wrap gap-x-2 text-xs font-medium text-neutral-900">
+                    {r.views.map((v) => (
+                      <span key={v} className="whitespace-nowrap">{v}</span>
+                    ))}
+                  </span>
                 </a>
               </li>
             ))}

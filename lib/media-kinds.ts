@@ -12,6 +12,8 @@ export type Kind = keyof typeof kinds;
 
 export type MediaItem = {
   title: string;
+  /** Shown first on phones; the rest open with "Show all". */
+  key?: boolean;
   source: string;
   kind: Kind;
   /** YYYY, YYYY-MM or YYYY-MM-DD. Leave out when the date is not known. */
