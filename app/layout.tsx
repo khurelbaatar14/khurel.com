@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { Inter, JetBrains_Mono } from "next/font/google";
-import { GoogleAnalytics } from "@next/third-parties/google";
+import { GoogleAnalytics, GoogleTagManager } from "@next/third-parties/google";
 import "./globals.css";
 
 const inter = Inter({
@@ -38,6 +38,8 @@ export default function RootLayout({
         {children}
       </body>
       <GoogleAnalytics gaId="G-MNHP2PT5XP" />
+      {/* Khurel's container, added 2026-12-30. It sends to a second GA4 property, G-V3JCXMWTP5. */}
+      <GoogleTagManager gtmId="GTM-WFGZFZDG" />
     </html>
   );
 }
