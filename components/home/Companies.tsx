@@ -1,15 +1,15 @@
 import Image from "next/image";
 import { ArrowUpRight } from "lucide-react";
 
-// Same design as Ecosystem. The one-liners are Khurel's own; pictures are the top screen of each live site (2026-12-30).
+// Same design as Ecosystem. Labels say what each company is to Khurel (his words, 2027-01-01). The one-liners are Khurel's own; pictures are the top screen of each live site (2026-12-30).
 
 const companies = [
   // On phones oneplace.hr is a card like the others; from md up it has the large row above them.
-  { label: "Company", name: "oneplace.hr", text: "AI that handles frontline hiring.", href: "https://oneplace.hr", image: "/home/hero-oneplace.webp", phoneOnly: true },
-  { label: "App", name: "diil.app", text: "Daily jobs, coordinated by AI.", href: "https://diil.app", image: "/home/hero-diil.webp" },
-  { label: "Platform", name: "benzin.mn", text: "Mobility superapp with 800K users.", href: "https://benzin.mn", image: "/home/hero-benzin.webp" },
-  { label: "Platform", name: "oronsuuts.app", text: "AI that checked every document of new apartment buildings.", href: "https://oronsuuts.app", image: "/home/hero-oronsuuts.webp" },
-  { label: "Family", name: "totu.kids", text: "Higgsfield of kids' games, where parents have control over screen time.", href: "https://totu.kids", image: "/home/hero-totu.webp" },
+  { label: "Headquarters", name: "oneplace.hr", result: "250 clients in two countries", text: "AI that handles frontline hiring.", href: "https://oneplace.hr", image: "/home/hero-oneplace.webp", phoneOnly: true },
+  { label: "Part-time work", name: "diil.app", result: "100K AI interviews", text: "Mongolia's gig platform for part-time jobs.", href: "https://diil.app", image: "/home/hero-diil.webp" },
+  { label: "Social impact", name: "benzin.mn", result: "800K users", text: "Built to help drivers through the fuel crisis.", href: "https://benzin.mn", image: "/home/hero-benzin.webp" },
+  { label: "Main focus for 2027", name: "totu.kids", result: "Higgsfield of kids' games", text: "Parents have control over screen time.", href: "https://totu.kids", image: "/home/hero-totu.webp" },
+  { label: "Platform", name: "oronsuuts.app", result: "AI agents against apartment scams", text: "They check the documents before you buy.", href: "https://oronsuuts.app", image: "/home/hero-oronsuuts.webp" },
 ];
 
 const out = { target: "_blank", rel: "noopener noreferrer" };
@@ -26,12 +26,12 @@ export default function Companies() {
 
       <a href="https://oneplace.hr" {...out} className={`group hidden border-b md:grid lg:grid-cols-[7fr_5fr] ${rule}`}>
         <span className="flex flex-col px-5 py-8 md:px-8 md:py-10">
-          <span className="label text-neutral-400">Company</span>
+          <span className="label text-neutral-400">Headquarters</span>
           <span className="my-8 block text-[2rem] font-semibold leading-[1.06] tracking-[-0.045em] sm:text-[2.6rem] lg:text-[3.1rem]">
             <span className="text-neutral-500">oneplace.hr.</span> AI that handles frontline hiring.
           </span>
           <span className="mt-auto flex items-end justify-between gap-6">
-            <span className="leading-relaxed text-neutral-300">Visit oneplace.hr</span>
+            <span className="text-xl font-semibold tracking-[-0.03em] md:text-2xl">250 clients in two countries</span>
             <ArrowUpRight className={arrow} aria-hidden="true" />
           </span>
         </span>
@@ -54,7 +54,8 @@ export default function Companies() {
                 </a>
                 <ArrowUpRight className={`mt-0.5 ${arrow}`} aria-hidden="true" />
               </span>
-              <span className="mt-1.5 text-[15px] leading-snug text-neutral-400">{c.text}</span>
+              <span className="mt-2 text-[15px] font-medium leading-snug text-white">{c.result}</span>
+              <span className="mt-1 text-[15px] leading-snug text-neutral-400">{c.text}</span>
             </span>
           </li>
         ))}
