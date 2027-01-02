@@ -8,13 +8,14 @@ const post = (id: string) => `https://www.facebook.com/share/p/${id}/`;
 
 const events = [
   {
-    label: "Youth employment",
-    date: "19 Nov 2026",
-    title: "diil × Timely",
-    text: "Two IT companies partner to improve employment for Gen Z: finding a job, getting hired and tracking hours.",
-    href: post("14zdEEaf1ea"),
-    image: "/media/k-ecotimely.webp",
-    position: "object-center",
+    label: "Talk",
+    date: "17 Apr 2026",
+    title: "Speech at a meeting with Members of Parliament",
+    text: "Parliament of Mongolia.",
+    href: "https://www.youtube.com/watch?v=BcPkXLYu_e0",
+    video: true,
+    image: "/media/eco-parliament-talk.webp",
+    position: "object-left",
   },
   {
     label: "Non-profit",

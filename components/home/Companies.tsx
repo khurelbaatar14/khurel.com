@@ -1,15 +1,15 @@
 import Image from "next/image";
 import { ArrowUpRight } from "lucide-react";
 
-// Same design as Ecosystem. Labels say what each company is to Khurel (his words, 2027-01-01). The one-liners are Khurel's own; pictures are the top screen of each live site (2026-12-30).
+// Same design as Ecosystem. Labels say what each company is to Khurel (his words, 2027-01-01). The one-liners are Khurel's own; pictures are the top screen of each live site (2027-01-01).
 
 const companies = [
   // On phones oneplace.hr is a card like the others; from md up it has the large row above them.
-  { label: "Headquarters", name: "oneplace.hr", result: "250 clients in two countries", text: "AI that handles frontline hiring.", href: "https://oneplace.hr", image: "/home/hero-oneplace.webp", phoneOnly: true },
-  { label: "Part-time work", name: "diil.app", result: "100K AI interviews", text: "Mongolia's gig platform for part-time jobs.", href: "https://diil.app", image: "/home/hero-diil.webp" },
-  { label: "Social impact", name: "benzin.mn", result: "800K users", text: "Built to help drivers through the fuel crisis.", href: "https://benzin.mn", image: "/home/hero-benzin.webp" },
-  { label: "Main focus for 2027", name: "totu.kids", result: "Higgsfield of kids' games", text: "Parents have control over screen time.", href: "https://totu.kids", image: "/home/hero-totu.webp" },
-  { label: "Platform", name: "oronsuuts.app", result: "AI agents against apartment scams", text: "They check the documents before you buy.", href: "https://oronsuuts.app", image: "/home/hero-oronsuuts.webp" },
+  { label: "Headquarters", name: "oneplace.hr", result: "250 clients in two countries", text: "AI that handles frontline hiring.", href: "https://oneplace.hr", image: "/home/hero-oneplace-0101.webp", phoneOnly: true },
+  { label: "Part-time work", name: "diil.app", result: "100K AI interviews", text: "Mongolia's gig platform for part-time jobs.", href: "https://diil.app", image: "/home/hero-diil-0101.webp" },
+  { label: "Social impact", name: "benzin.mn", result: "800K users", text: "Built to help drivers through the fuel crisis.", href: "https://benzin.mn", image: "/home/hero-benzin-0101.webp" },
+  { label: "Main focus for 2027", name: "totu.kids", result: "Higgsfield of kids' games", text: "Parents have control over screen time.", href: "https://totu.kids", image: "/home/hero-totu-0101.webp" },
+  { label: "Platform", name: "oronsuuts.app", result: "AI agents against apartment scams", text: "They check the documents before you buy.", href: "https://oronsuuts.app", image: "/home/hero-oronsuuts-0101.webp" },
 ];
 
 const out = { target: "_blank", rel: "noopener noreferrer" };
@@ -36,7 +36,7 @@ export default function Companies() {
           </span>
         </span>
         <span className={`relative block aspect-[8/5] overflow-hidden border-t lg:aspect-auto lg:min-h-[341px] lg:border-l lg:border-t-0 ${rule}`}>
-          <Image src="/home/hero-oneplace.webp" alt="" fill sizes="(min-width: 1024px) 546px, 100vw" className="eco-photo object-cover" />
+          <Image src="/home/hero-oneplace-0101.webp" alt="" fill sizes="(min-width: 1024px) 546px, 100vw" className="eco-photo object-cover" />
         </span>
       </a>
 

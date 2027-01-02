@@ -14,11 +14,11 @@ import { fbViews, homeReels, igViews } from "@/lib/reels";
 const sans = Geist({ subsets: ["latin"] });
 const mono = Geist_Mono({ subsets: ["latin"], variable: "--font-label" });
 
-// Khurel's own photos and wording. Two images make one wider card. "front" keeps a card above the next one,
-// where Khurel stands on the side that would be covered.
+// Khurel's own photos and wording. Two images make one wider card. Each card lies on top of the one to its left,
+// black and white until hovered. "shift" moves a photo left, where Khurel stands on the side the next card covers.
 const milestones = [
   { title: "Google for Startups", images: ["google"] },
-  { title: "Astana Hub", images: ["astana"], front: true },
+  { title: "Astana Hub", images: ["astana"], shift: true },
   { title: "Korean-Mongolian Accelerator", images: ["korea"] },
   { title: "Best startup of Mongolia", images: ["award"] },
   { title: "Pitching a tax reform idea to PM Zandanshatar", images: ["pm1", "pm2"] },
@@ -120,12 +120,14 @@ export default async function Home() {
               return (
                 <li
                   key={m.title}
-                  className={`group relative shrink-0 not-first:-ml-5 hover:z-20 md:not-first:-ml-[3.33%] ${m.front ? "z-10" : ""} ${wide ? "w-[270px] md:w-[24%]" : "w-[180px] md:w-[16%]"}`}
+                  className={`group relative shrink-0 not-first:-ml-5 md:not-first:-ml-[3.33%] ${wide ? "w-[270px] md:w-[24%]" : "w-[180px] md:w-[16%]"}`}
                 >
-                  <div className="flex overflow-hidden rounded-2xl bg-white ring-[3px] ring-white transition-transform duration-300 group-hover:-translate-y-1.5 motion-reduce:transform-none">
+                  <div className="flex overflow-hidden rounded-2xl bg-white ring-[3px] ring-white">
                     {m.images.map((image, i) => (
                       <div key={image} className={`relative flex-1 ${wide ? "aspect-square" : "aspect-[4/3]"}`}>
-                        <Image src={`/home/mile-${image}.webp`} alt={i ? "" : m.title} fill sizes="(min-width: 768px) 210px, 180px" className="eco-photo object-cover" />
+                        <div className={`absolute inset-0 ${m.shift ? "md:right-[10%]" : ""}`}>
+                          <Image src={`/home/mile-${image}.webp`} alt={i ? "" : m.title} fill sizes="(min-width: 768px) 210px, 180px" className={`eco-photo object-cover ${m.shift ? "object-right" : ""}`} />
+                        </div>
                       </div>
                     ))}
                   </div>
